@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garimpo · {{ a.nome }}</title>
+<style>
+  :root {
+    --fundo: #f6f8fb; --cartao: #fff; --texto: #102a43; --suave: #627d98;
+    --borda: #e1e7ef; --ouro: #c98a1b; --ouro-claro: #fdf3e1; --alerta: #d6453d; --ok: #2f855a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--fundo); color: var(--texto); }
+  header { background: #102a43; color: #fff; padding: 28px 0 22px; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -.3px; }
+  header h1 span { color: #f0b429; }
+  header p { margin: 4px 0 0; color: #bcccdc; }
+  h2 { font-size: 18px; margin: 34px 0 12px; }
+  h2 small { font-weight: 400; color: var(--suave); font-size: 13px; margin-left: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px;
+           margin-top: -18px; }
+  .card { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; }
+  .card b { display: block; font-size: 24px; letter-spacing: -.5px; }
+  .card span { color: var(--suave); font-size: 13px; }
+  .card.destaque { background: var(--ouro-claro); border-color: #f3d39b; }
+  .card.destaque b { color: var(--ouro); }
+  .bloco { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--suave); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nota { display: inline-block; min-width: 44px; text-align: center; padding: 2px 8px; border-radius: 999px;
+          font-weight: 600; background: #e6f6ec; color: var(--ok); }
+  .nota.media { background: var(--ouro-claro); color: var(--ouro); }
+  .nota.baixa { background: #eef2f7; color: var(--suave); }
+  ul.motivos { margin: 0; padding-left: 18px; color: #334e68; font-size: 13.5px; }
+  .barra { height: 8px; border-radius: 4px; background: #9fb3c8; }
+  .barra.sistema { background: #c3cfdb; }
+  .caminho { font-size: 13px; color: #334e68; }
+  .caminho i { color: var(--suave); font-style: normal; padding: 0 4px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grade { grid-template-columns: 1fr; } }
+  .mapa { overflow-x: auto; text-align: center; }
+  footer { color: var(--suave); font-size: 13px; padding: 30px 0 40px; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1><span>⛏</span> Garimpo · {{ a.nome }}</h1>
+    <p>{{ r.periodo_inicio.strftime("%d/%m/%Y") }} a {{ r.periodo_fim.strftime("%d/%m/%Y") }} ·
+       {{ r.casos|num }} casos · {{ r.eventos|num }} eventos · {{ r.atividades }} atividades</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="cards" style="margin-top:18px">
+    <div class="card"><b>{{ r.duracao_mediana_h|horas }}</b><span>duração mediana de um caso</span></div>
+    <div class="card"><b>{{ r.duracao_p90_h|horas }}</b><span>90% dos casos terminam em até</span></div>
+    <div class="card"><b>{{ r.casos_com_retrabalho|pct }}</b><span>dos casos têm retrabalho</span></div>
+    <div class="card"><b>{{ variantes|length and (a.variantes.iloc[0].participacao|pct) }}</b>
+      <span>seguem o caminho mais comum</span></div>
+    <div class="card destaque"><b>{{ economia|num }} h/mês</b><span>liberáveis automatizando o top 3</span></div>
+  </section>
+
+  <h2>Onde automatizar primeiro <small>nota 0–100: volume, esforço, padronização e retrabalho</small></h2>
+  <div class="bloco">
+    <table>
+      <thead><tr><th>#</th><th>Atividade</th><th>Nota</th><th>Por quê</th>
+        <th class="n">Horas/mês</th><th class="n">Economia estimada</th></tr></thead>
+      <tbody>
+      {% for o in oportunidades %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ o.atividade }}</strong></td>
+          <td><span class="nota {{ 'media' if o.nota < 60 else '' }} {{ 'baixa' if o.nota < 35 else '' }}">{{ "%.0f"|format(o.nota) }}</span></td>
+          <td><ul class="motivos">{% for m in o.motivos %}<li>{{ m }}</li>{% endfor %}</ul></td>
+          <td class="n">{{ "%.0f"|format(o.horas_mes) }} h</td>
+          <td class="n">{{ "%.0f"|format(o.economia_horas_mes) }} h</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Mapa do processo real <small>espessura = frequência · rótulo = casos · espera mediana · vermelho = maiores gargalos</small></h2>
+  <div class="bloco mapa">
+    <pre class="mermaid">
+{{ a.mapa_mermaid }}
+    </pre>
+  </div>
+
+  <div class="grade">
+    <div>
+      <h2>Gargalos <small>onde o caso fica parado</small></h2>
+      <div class="bloco">
+        <table>
+          <thead><tr><th>Transição</th><th class="n">Espera mediana</th><th class="n">Espera total</th></tr></thead>
+          <tbody>
+          {% for g in gargalos %}
+            <tr><td>{{ g.origem }} → {{ g.destino }}</td>
+              <td class="n">{{ g.espera_mediana_h|horas }}</td>
+              <td class="n">{{ g.espera_total_h|horas }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Carga por recurso</h2>
+      <div class="bloco">
+        <table>
+          <thead><tr><th>Recurso</th><th class="n">Horas</th><th style="width:40%"></th></tr></thead>
+          <tbody>
+          {% for rec in recursos %}
+            <tr><td>{{ rec.recurso }}</td><td class="n">{{ "%.0f"|format(rec.horas) }} h</td>
+              <td><div class="barra {{ rec.tipo }}" style="width: {{ (100 * rec.horas / maior_carga)|round(1) }}%"></div></td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2>Variantes mais comuns <small>caminhos completos percorridos pelos casos</small></h2>
+  <div class="bloco">
+    <table>
+      <thead><tr><th class="n">Casos</th><th class="n">%</th><th class="n">Duração mediana</th><th>Caminho</th></tr></thead>
+      <tbody>
+      {% for v in variantes %}
+        <tr><td class="n">{{ v.casos }}</td><td class="n">{{ v.participacao|pct }}</td>
+          <td class="n">{{ v.duracao_mediana_h|horas }}</td>
+          <td class="caminho">{{ v.caminho|join(" → ") }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="container">
+  Gerado pelo <strong>Garimpo</strong> em {{ gerado_em }}. A economia estimada considera que
+  60% do tempo de uma etapa manual pode ser eliminado; ajuste ao seu contexto.
+</footer>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: "base",
+    flowchart: { curve: "basis", nodeSpacing: 36, rankSpacing: 46 },
+    themeVariables: { fontFamily: "system-ui, sans-serif", fontSize: "14px" } });
+</script>
+</body>
+</html>
