@@ -1,0 +1,308 @@
+{
+  "nome": "Devolução de produtos",
+  "resumo": {
+    "casos": 1500,
+    "eventos": 15914,
+    "atividades": 16,
+    "recursos": 16,
+    "periodo": [
+      "2026-06-01T00:31:58",
+      "2026-10-05T09:17:20"
+    ],
+    "duracao_mediana_h": 224.87,
+    "duracao_p90_h": 384.43,
+    "casos_com_retrabalho": 0.2927
+  },
+  "oportunidades": [
+    {
+      "atividade": "Conferir dados do pedido",
+      "nota": 69.6,
+      "economia_horas_mes": 37.6,
+      "motivos": [
+        "alto volume (1772 execuções)",
+        "tempo de execução muito estável (regra clara)",
+        "15% das execuções são retrabalho",
+        "fila antes da etapa: mediana de 12 h"
+      ]
+    },
+    {
+      "atividade": "Lançar reembolso",
+      "nota": 56.8,
+      "economia_horas_mes": 27.2,
+      "motivos": [
+        "alto volume (1422 execuções)",
+        "tempo de execução muito estável (regra clara)",
+        "fila antes da etapa: mediana de 24 h"
+      ]
+    },
+    {
+      "atividade": "Gerar etiqueta de postagem",
+      "nota": 53.7,
+      "economia_horas_mes": 37.4,
+      "motivos": [
+        "alto volume (1312 execuções)",
+        "tempo de execução muito estável (regra clara)"
+      ]
+    },
+    {
+      "atividade": "Enviar etiqueta ao cliente",
+      "nota": 44.1,
+      "economia_horas_mes": 12.4,
+      "motivos": [
+        "alto volume (1312 execuções)",
+        "tempo de execução muito estável (regra clara)"
+      ]
+    },
+    {
+      "atividade": "Aprovar devolução",
+      "nota": 42.5,
+      "economia_horas_mes": 9.3,
+      "motivos": [
+        "alto volume (1312 execuções)",
+        "tempo de execução muito estável (regra clara)"
+      ]
+    },
+    {
+      "atividade": "Analisar motivo da devolução",
+      "nota": 37.0,
+      "economia_horas_mes": 83.7,
+      "motivos": [
+        "alto volume (1610 execuções)",
+        "consome 140 h/mês de trabalho",
+        "tempo muito variável: provável análise humana",
+        "fila antes da etapa: mediana de 22 h"
+      ]
+    },
+    {
+      "atividade": "Inspecionar produto",
+      "nota": 30.4,
+      "economia_horas_mes": 44.3,
+      "motivos": [
+        "alto volume (1312 execuções)",
+        "consome 74 h/mês de trabalho",
+        "tempo muito variável: provável análise humana",
+        "fila antes da etapa: mediana de 38 h"
+      ]
+    },
+    {
+      "atividade": "Solicitar fotos do produto",
+      "nota": 27.6,
+      "economia_horas_mes": 6.2,
+      "motivos": [
+        "tempo de execução muito estável (regra clara)"
+      ]
+    },
+    {
+      "atividade": "Solicitar correção ao cliente",
+      "nota": 25.2,
+      "economia_horas_mes": 3.9,
+      "motivos": [
+        "tempo de execução muito estável (regra clara)"
+      ]
+    },
+    {
+      "atividade": "Reprovar devolução",
+      "nota": 21.7,
+      "economia_horas_mes": 3.1,
+      "motivos": [
+        "tempo de execução muito estável (regra clara)"
+      ]
+    }
+  ],
+  "gargalos": [
+    {
+      "de": "Enviar etiqueta ao cliente",
+      "para": "Receber produto no centro de distribuição",
+      "espera_total_h": 125444.4,
+      "espera_mediana_h": 66.9
+    },
+    {
+      "de": "Receber produto no centro de distribuição",
+      "para": "Inspecionar produto",
+      "espera_total_h": 58839.6,
+      "espera_mediana_h": 38.3
+    },
+    {
+      "de": "Inspecionar produto",
+      "para": "Lançar reembolso",
+      "espera_total_h": 44399.8,
+      "espera_mediana_h": 23.9
+    },
+    {
+      "de": "Conferir dados do pedido",
+      "para": "Analisar motivo da devolução",
+      "espera_total_h": 25442.5,
+      "espera_mediana_h": 23.8
+    },
+    {
+      "de": "Registrar solicitação",
+      "para": "Conferir dados do pedido",
+      "espera_total_h": 25123.3,
+      "espera_mediana_h": 10.5
+    }
+  ],
+  "variantes": [
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Analisar motivo da devolução",
+        "Aprovar devolução",
+        "Gerar etiqueta de postagem",
+        "Enviar etiqueta ao cliente",
+        "Receber produto no centro de distribuição",
+        "Inspecionar produto",
+        "Lançar reembolso",
+        "Notificar cliente"
+      ],
+      "casos": 613,
+      "participacao": 0.4087
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Solicitar fotos do produto",
+        "Receber fotos",
+        "Analisar motivo da devolução",
+        "Aprovar devolução",
+        "Gerar etiqueta de postagem",
+        "Enviar etiqueta ao cliente",
+        "Receber produto no centro de distribuição",
+        "Inspecionar produto",
+        "Lançar reembolso",
+        "Notificar cliente"
+      ],
+      "casos": 305,
+      "participacao": 0.2033
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Solicitar correção ao cliente",
+        "Conferir dados do pedido",
+        "Analisar motivo da devolução",
+        "Aprovar devolução",
+        "Gerar etiqueta de postagem",
+        "Enviar etiqueta ao cliente",
+        "Receber produto no centro de distribuição",
+        "Inspecionar produto",
+        "Lançar reembolso",
+        "Notificar cliente"
+      ],
+      "casos": 111,
+      "participacao": 0.074
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Analisar motivo da devolução",
+        "Reprovar devolução"
+      ],
+      "casos": 95,
+      "participacao": 0.0633
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Solicitar correção ao cliente",
+        "Conferir dados do pedido",
+        "Solicitar fotos do produto",
+        "Receber fotos",
+        "Analisar motivo da devolução",
+        "Aprovar devolução",
+        "Gerar etiqueta de postagem",
+        "Enviar etiqueta ao cliente",
+        "Receber produto no centro de distribuição",
+        "Inspecionar produto",
+        "Lançar reembolso",
+        "Notificar cliente"
+      ],
+      "casos": 74,
+      "participacao": 0.0493
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Analisar motivo da devolução",
+        "Aprovar devolução",
+        "Gerar etiqueta de postagem",
+        "Enviar etiqueta ao cliente",
+        "Receber produto no centro de distribuição",
+        "Inspecionar produto",
+        "Lançar reembolso",
+        "Estornar lançamento incorreto",
+        "Lançar reembolso",
+        "Notificar cliente"
+      ],
+      "casos": 51,
+      "participacao": 0.034
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Solicitar fotos do produto",
+        "Receber fotos",
+        "Analisar motivo da devolução",
+        "Reprovar devolução"
+      ],
+      "casos": 48,
+      "participacao": 0.032
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Analisar motivo da devolução",
+        "Aprovar devolução",
+        "Gerar etiqueta de postagem",
+        "Enviar etiqueta ao cliente",
+        "Receber produto no centro de distribuição",
+        "Inspecionar produto",
+        "Abrir disputa com cliente",
+        "Analisar motivo da devolução",
+        "Lançar reembolso",
+        "Notificar cliente"
+      ],
+      "casos": 43,
+      "participacao": 0.0287
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Solicitar fotos do produto",
+        "Receber fotos",
+        "Analisar motivo da devolução",
+        "Aprovar devolução",
+        "Gerar etiqueta de postagem",
+        "Enviar etiqueta ao cliente",
+        "Receber produto no centro de distribuição",
+        "Inspecionar produto",
+        "Abrir disputa com cliente",
+        "Analisar motivo da devolução",
+        "Lançar reembolso",
+        "Notificar cliente"
+      ],
+      "casos": 40,
+      "participacao": 0.0267
+    },
+    {
+      "caminho": [
+        "Registrar solicitação",
+        "Conferir dados do pedido",
+        "Solicitar correção ao cliente",
+        "Conferir dados do pedido",
+        "Analisar motivo da devolução",
+        "Reprovar devolução"
+      ],
+      "casos": 29,
+      "participacao": 0.0193
+    }
+  ]
+}

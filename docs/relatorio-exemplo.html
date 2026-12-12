@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garimpo · Devolução de produtos</title>
+<style>
+  :root {
+    --fundo: #f6f8fb; --cartao: #fff; --texto: #102a43; --suave: #627d98;
+    --borda: #e1e7ef; --ouro: #c98a1b; --ouro-claro: #fdf3e1; --alerta: #d6453d; --ok: #2f855a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--fundo); color: var(--texto); }
+  header { background: #102a43; color: #fff; padding: 28px 0 22px; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -.3px; }
+  header h1 span { color: #f0b429; }
+  header p { margin: 4px 0 0; color: #bcccdc; }
+  h2 { font-size: 18px; margin: 34px 0 12px; }
+  h2 small { font-weight: 400; color: var(--suave); font-size: 13px; margin-left: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px;
+           margin-top: -18px; }
+  .card { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; }
+  .card b { display: block; font-size: 24px; letter-spacing: -.5px; }
+  .card span { color: var(--suave); font-size: 13px; }
+  .card.destaque { background: var(--ouro-claro); border-color: #f3d39b; }
+  .card.destaque b { color: var(--ouro); }
+  .bloco { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--suave); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nota { display: inline-block; min-width: 44px; text-align: center; padding: 2px 8px; border-radius: 999px;
+          font-weight: 600; background: #e6f6ec; color: var(--ok); }
+  .nota.media { background: var(--ouro-claro); color: var(--ouro); }
+  .nota.baixa { background: #eef2f7; color: var(--suave); }
+  ul.motivos { margin: 0; padding-left: 18px; color: #334e68; font-size: 13.5px; }
+  .barra { height: 8px; border-radius: 4px; background: #9fb3c8; }
+  .barra.sistema { background: #c3cfdb; }
+  .caminho { font-size: 13px; color: #334e68; }
+  .caminho i { color: var(--suave); font-style: normal; padding: 0 4px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grade { grid-template-columns: 1fr; } }
+  .mapa { overflow-x: auto; text-align: center; }
+  footer { color: var(--suave); font-size: 13px; padding: 30px 0 40px; }
+  code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1><span>⛏</span> Garimpo · Devolução de produtos</h1>
+    <p>01/06/2026 a 05/10/2026 ·
+       1.500 casos · 15.914 eventos · 16 atividades</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="cards" style="margin-top:18px">
+    <div class="card"><b>9.4 dias</b><span>duração mediana de um caso</span></div>
+    <div class="card"><b>16.0 dias</b><span>90% dos casos terminam em até</span></div>
+    <div class="card"><b>29%</b><span>dos casos têm retrabalho</span></div>
+    <div class="card"><b>41%</b>
+      <span>seguem o caminho mais comum</span></div>
+    <div class="card destaque"><b>102 h/mês</b><span>liberáveis automatizando o top 3</span></div>
+  </section>
+
+  <h2>Onde automatizar primeiro <small>nota 0–100: volume, esforço, padronização e retrabalho</small></h2>
+  <div class="bloco">
+    <table>
+      <thead><tr><th>#</th><th>Atividade</th><th>Nota</th><th>Por quê</th>
+        <th class="n">Horas/mês</th><th class="n">Economia estimada</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Conferir dados do pedido</strong></td>
+          <td><span class="nota  ">70</span></td>
+          <td><ul class="motivos"><li>alto volume (1772 execuções)</li><li>tempo de execução muito estável (regra clara)</li><li>15% das execuções são retrabalho</li><li>fila antes da etapa: mediana de 12 h</li></ul></td>
+          <td class="n">63 h</td>
+          <td class="n">38 h</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Lançar reembolso</strong></td>
+          <td><span class="nota media ">57</span></td>
+          <td><ul class="motivos"><li>alto volume (1422 execuções)</li><li>tempo de execução muito estável (regra clara)</li><li>fila antes da etapa: mediana de 24 h</li></ul></td>
+          <td class="n">45 h</td>
+          <td class="n">27 h</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Gerar etiqueta de postagem</strong></td>
+          <td><span class="nota media ">54</span></td>
+          <td><ul class="motivos"><li>alto volume (1312 execuções)</li><li>tempo de execução muito estável (regra clara)</li></ul></td>
+          <td class="n">62 h</td>
+          <td class="n">37 h</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Enviar etiqueta ao cliente</strong></td>
+          <td><span class="nota media ">44</span></td>
+          <td><ul class="motivos"><li>alto volume (1312 execuções)</li><li>tempo de execução muito estável (regra clara)</li></ul></td>
+          <td class="n">21 h</td>
+          <td class="n">12 h</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Aprovar devolução</strong></td>
+          <td><span class="nota media ">42</span></td>
+          <td><ul class="motivos"><li>alto volume (1312 execuções)</li><li>tempo de execução muito estável (regra clara)</li></ul></td>
+          <td class="n">15 h</td>
+          <td class="n">9 h</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Analisar motivo da devolução</strong></td>
+          <td><span class="nota media ">37</span></td>
+          <td><ul class="motivos"><li>alto volume (1610 execuções)</li><li>consome 140 h/mês de trabalho</li><li>tempo muito variável: provável análise humana</li><li>fila antes da etapa: mediana de 22 h</li></ul></td>
+          <td class="n">140 h</td>
+          <td class="n">84 h</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Inspecionar produto</strong></td>
+          <td><span class="nota media baixa">30</span></td>
+          <td><ul class="motivos"><li>alto volume (1312 execuções)</li><li>consome 74 h/mês de trabalho</li><li>tempo muito variável: provável análise humana</li><li>fila antes da etapa: mediana de 38 h</li></ul></td>
+          <td class="n">74 h</td>
+          <td class="n">44 h</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Solicitar fotos do produto</strong></td>
+          <td><span class="nota media baixa">28</span></td>
+          <td><ul class="motivos"><li>tempo de execução muito estável (regra clara)</li></ul></td>
+          <td class="n">10 h</td>
+          <td class="n">6 h</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Mapa do processo real <small>espessura = frequência · rótulo = casos · espera mediana · vermelho = maiores gargalos</small></h2>
+  <div class="bloco mapa">
+    <pre class="mermaid">
+flowchart TD
+    n0((&#34;▶ início&#34;))
+    n1[&#34;Registrar solicitação&lt;br/&gt;&lt;small&gt;1500×&lt;/small&gt;&#34;]
+    n2[&#34;Analisar motivo da devolução&lt;br/&gt;&lt;small&gt;1610×&lt;/small&gt;&#34;]
+    n3[&#34;Gerar etiqueta de postagem&lt;br/&gt;&lt;small&gt;1312×&lt;/small&gt;&#34;]
+    n4[&#34;Enviar etiqueta ao cliente&lt;br/&gt;&lt;small&gt;1312×&lt;/small&gt;&#34;]
+    n5[&#34;Aprovar devolução&lt;br/&gt;&lt;small&gt;1312×&lt;/small&gt;&#34;]
+    n6[&#34;Receber produto no centro de distribuição&lt;br/&gt;&lt;small&gt;1312×&lt;/small&gt;&#34;]
+    n7[&#34;Lançar reembolso&lt;br/&gt;&lt;small&gt;1422×&lt;/small&gt;&#34;]
+    n8[&#34;Notificar cliente&lt;br/&gt;&lt;small&gt;1312×&lt;/small&gt;&#34;]
+    n9[&#34;Inspecionar produto&lt;br/&gt;&lt;small&gt;1312×&lt;/small&gt;&#34;]
+    n10[&#34;Conferir dados do pedido&lt;br/&gt;&lt;small&gt;1772×&lt;/small&gt;&#34;]
+    n11[&#34;Solicitar fotos do produto&lt;br/&gt;&lt;small&gt;529×&lt;/small&gt;&#34;]
+    n12[&#34;Receber fotos&lt;br/&gt;&lt;small&gt;529×&lt;/small&gt;&#34;]
+    n13[&#34;Solicitar correção ao cliente&lt;br/&gt;&lt;small&gt;272×&lt;/small&gt;&#34;]
+    n14[&#34;Reprovar devolução&lt;br/&gt;&lt;small&gt;188×&lt;/small&gt;&#34;]
+    n15((&#34;■ fim&#34;))
+    n0 --&gt;|&#34;1500&#34;| n1
+    n1 --&gt;|&#34;1500 · 10.5 h&#34;| n10
+    n2 --&gt;|&#34;1312 · 43 min&#34;| n5
+    n3 --&gt;|&#34;1312 · 40 min&#34;| n4
+    n4 --&gt;|&#34;1312 · 2.8 d&#34;| n6
+    n5 --&gt;|&#34;1312 · 4.9 h&#34;| n3
+    n6 --&gt;|&#34;1312 · 38.3 h&#34;| n9
+    n7 --&gt;|&#34;1312 · 9 min&#34;| n8
+    n8 --&gt;|&#34;1312&#34;| n15
+    n9 --&gt;|&#34;1202 · 23.9 h&#34;| n7
+    n10 --&gt;|&#34;971 · 23.8 h&#34;| n2
+    n11 --&gt;|&#34;529 · 13.5 h&#34;| n12
+    n12 --&gt;|&#34;529 · 20.0 h&#34;| n2
+    n10 --&gt;|&#34;529 · 46 min&#34;| n11
+    n10 --&gt;|&#34;272 · 46 min&#34;| n13
+    n13 --&gt;|&#34;272 · 23.8 h&#34;| n10
+    n14 --&gt;|&#34;188&#34;| n15
+    linkStyle 0 stroke:#5b6b7f,stroke-width:5.0px
+    linkStyle 1 stroke:#5b6b7f,stroke-width:5.0px
+    linkStyle 2 stroke:#5b6b7f,stroke-width:4.5px
+    linkStyle 3 stroke:#5b6b7f,stroke-width:4.5px
+    linkStyle 4 stroke:#d6453d,stroke-width:4.5px
+    linkStyle 5 stroke:#5b6b7f,stroke-width:4.5px
+    linkStyle 6 stroke:#d6453d,stroke-width:4.5px
+    linkStyle 7 stroke:#5b6b7f,stroke-width:4.5px
+    linkStyle 8 stroke:#5b6b7f,stroke-width:4.5px
+    linkStyle 9 stroke:#d6453d,stroke-width:4.2px
+    linkStyle 10 stroke:#5b6b7f,stroke-width:3.6px
+    linkStyle 11 stroke:#5b6b7f,stroke-width:2.4px
+    linkStyle 12 stroke:#5b6b7f,stroke-width:2.4px
+    linkStyle 13 stroke:#5b6b7f,stroke-width:2.4px
+    linkStyle 14 stroke:#5b6b7f,stroke-width:1.7px
+    linkStyle 15 stroke:#5b6b7f,stroke-width:1.7px
+    linkStyle 16 stroke:#5b6b7f,stroke-width:1.5px
+    classDef marco fill:#1f2937,color:#fff,stroke:#1f2937
+    classDef etapa fill:#eef3f8,stroke:#9fb3c8,color:#102a43
+    class n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14 etapa
+    class n0,n15 marco
+    </pre>
+  </div>
+
+  <div class="grade">
+    <div>
+      <h2>Gargalos <small>onde o caso fica parado</small></h2>
+      <div class="bloco">
+        <table>
+          <thead><tr><th>Transição</th><th class="n">Espera mediana</th><th class="n">Espera total</th></tr></thead>
+          <tbody>
+            <tr><td>Enviar etiqueta ao cliente → Receber produto no centro de distribuição</td>
+              <td class="n">2.8 dias</td>
+              <td class="n">5226.8 dias</td></tr>
+            <tr><td>Receber produto no centro de distribuição → Inspecionar produto</td>
+              <td class="n">38.3 h</td>
+              <td class="n">2451.7 dias</td></tr>
+            <tr><td>Inspecionar produto → Lançar reembolso</td>
+              <td class="n">23.9 h</td>
+              <td class="n">1850.0 dias</td></tr>
+            <tr><td>Conferir dados do pedido → Analisar motivo da devolução</td>
+              <td class="n">23.8 h</td>
+              <td class="n">1060.1 dias</td></tr>
+            <tr><td>Registrar solicitação → Conferir dados do pedido</td>
+              <td class="n">10.5 h</td>
+              <td class="n">1046.8 dias</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Carga por recurso</h2>
+      <div class="bloco">
+        <table>
+          <thead><tr><th>Recurso</th><th class="n">Horas</th><th style="width:40%"></th></tr></thead>
+          <tbody>
+            <tr><td>analista_carla</td><td class="n">258 h</td>
+              <td><div class="barra pessoa" style="width: 100.0%"></div></td></tr>
+            <tr><td>analista_bruno</td><td class="n">247 h</td>
+              <td><div class="barra pessoa" style="width: 95.9%"></div></td></tr>
+            <tr><td>analista_ana</td><td class="n">217 h</td>
+              <td><div class="barra pessoa" style="width: 84.0%"></div></td></tr>
+            <tr><td>estoque_diego</td><td class="n">158 h</td>
+              <td><div class="barra pessoa" style="width: 61.4%"></div></td></tr>
+            <tr><td>estoque_elis</td><td class="n">152 h</td>
+              <td><div class="barra pessoa" style="width: 59.1%"></div></td></tr>
+            <tr><td>atendente_06</td><td class="n">127 h</td>
+              <td><div class="barra pessoa" style="width: 49.4%"></div></td></tr>
+            <tr><td>atendente_01</td><td class="n">126 h</td>
+              <td><div class="barra pessoa" style="width: 48.8%"></div></td></tr>
+            <tr><td>atendente_02</td><td class="n">116 h</td>
+              <td><div class="barra pessoa" style="width: 45.0%"></div></td></tr>
+            <tr><td>atendente_04</td><td class="n">115 h</td>
+              <td><div class="barra pessoa" style="width: 44.7%"></div></td></tr>
+            <tr><td>financeiro_gabi</td><td class="n">105 h</td>
+              <td><div class="barra pessoa" style="width: 40.8%"></div></td></tr>
+            <tr><td>atendente_03</td><td class="n">104 h</td>
+              <td><div class="barra pessoa" style="width: 40.4%"></div></td></tr>
+            <tr><td>financeiro_fabio</td><td class="n">104 h</td>
+              <td><div class="barra pessoa" style="width: 40.2%"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2>Variantes mais comuns <small>caminhos completos percorridos pelos casos</small></h2>
+  <div class="bloco">
+    <table>
+      <thead><tr><th class="n">Casos</th><th class="n">%</th><th class="n">Duração mediana</th><th>Caminho</th></tr></thead>
+      <tbody>
+        <tr><td class="n">613</td><td class="n">41%</td>
+          <td class="n">9.2 dias</td>
+          <td class="caminho">Registrar solicitação → Conferir dados do pedido → Analisar motivo da devolução → Aprovar devolução → Gerar etiqueta de postagem → Enviar etiqueta ao cliente → Receber produto no centro de distribuição → Inspecionar produto → Lançar reembolso → Notificar cliente</td></tr>
+        <tr><td class="n">305</td><td class="n">20%</td>
+          <td class="n">10.4 dias</td>
+          <td class="caminho">Registrar solicitação → Conferir dados do pedido → Solicitar fotos do produto → Receber fotos → Analisar motivo da devolução → Aprovar devolução → Gerar etiqueta de postagem → Enviar etiqueta ao cliente → Receber produto no centro de distribuição → Inspecionar produto → Lançar reembolso → Notificar cliente</td></tr>
+        <tr><td class="n">111</td><td class="n">7%</td>
+          <td class="n">10.2 dias</td>
+          <td class="caminho">Registrar solicitação → Conferir dados do pedido → Solicitar correção ao cliente → Conferir dados do pedido → Analisar motivo da devolução → Aprovar devolução → Gerar etiqueta de postagem → Enviar etiqueta ao cliente → Receber produto no centro de distribuição → Inspecionar produto → Lançar reembolso → Notificar cliente</td></tr>
+        <tr><td class="n">95</td><td class="n">6%</td>
+          <td class="n">44.6 h</td>
+          <td class="caminho">Registrar solicitação → Conferir dados do pedido → Analisar motivo da devolução → Reprovar devolução</td></tr>
+        <tr><td class="n">74</td><td class="n">5%</td>
+          <td class="n">12.4 dias</td>
+          <td class="caminho">Registrar solicitação → Conferir dados do pedido → Solicitar correção ao cliente → Conferir dados do pedido → Solicitar fotos do produto → Receber fotos → Analisar motivo da devolução → Aprovar devolução → Gerar etiqueta de postagem → Enviar etiqueta ao cliente → Receber produto no centro de distribuição → Inspecionar produto → Lançar reembolso → Notificar cliente</td></tr>
+        <tr><td class="n">51</td><td class="n">3%</td>
+          <td class="n">9.8 dias</td>
+          <td class="caminho">Registrar solicitação → Conferir dados do pedido → Analisar motivo da devolução → Aprovar devolução → Gerar etiqueta de postagem → Enviar etiqueta ao cliente → Receber produto no centro de distribuição → Inspecionar produto → Lançar reembolso → Estornar lançamento incorreto → Lançar reembolso → Notificar cliente</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<footer class="container">
+  Gerado pelo <strong>Garimpo</strong> em 12/12/2026 23:52. A economia estimada considera que
+  60% do tempo de uma etapa manual pode ser eliminado; ajuste ao seu contexto.
+</footer>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, securityLevel: "loose", theme: "base",
+    flowchart: { curve: "basis", nodeSpacing: 36, rankSpacing: 46 },
+    themeVariables: { fontFamily: "system-ui, sans-serif", fontSize: "14px" } });
+</script>
+</body>
+</html>
