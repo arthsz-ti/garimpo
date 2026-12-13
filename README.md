@@ -108,7 +108,7 @@ resultado = analisar(log, nome="Devolução de produtos")
 
 resultado.oportunidades[["atividade", "nota", "economia_horas_mes"]].head()
 resultado.gargalos
-print(resultado.mapa_mermaid)   # cole em qualquer lugar que renderize Mermaid
+print(resultado.mapa_mermaid)  # cole em qualquer lugar que renderize Mermaid
 ```
 
 ## Mapa do processo de exemplo
