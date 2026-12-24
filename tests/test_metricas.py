@@ -26,7 +26,10 @@ def test_por_atividade(log_simples):
         ("sistema", True),
         ("email_sistema", True),
         ("Bot-01", True),
+        ("UiPath Bot", True),
         ("ana", False),
+        ("Ana Botelho", False),
+        ("Jobson", False),
     ],
 )
 def test_identifica_recursos_de_sistema(recurso, esperado):

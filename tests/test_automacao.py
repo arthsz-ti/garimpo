@@ -56,3 +56,13 @@ def test_pesos_personalizados_mudam_o_ranking():
     df = _atividades(execucao_cv=[0.1, 0.1, 0.0])
     ranking = ranquear(df, dias_no_periodo=30, pesos=so_esforco).set_index("atividade")
     assert ranking.loc["Digitar cadastro", "nota"] == ranking.loc["Analisar caso complexo", "nota"]
+
+
+def test_sem_hora_de_fim_nao_ganha_ponto_por_padronizacao():
+    df = _atividades(horas_trabalhadas=[0.0, 0.0, 0.0], execucao_cv=[0.0, 0.0, 0.0])
+    ranking = ranquear(df, dias_no_periodo=30).set_index("atividade")
+    digitar = ranking.loc["Digitar cadastro"]
+    assert digitar["n_padronizacao"] == 0.5
+    assert digitar["economia_horas_mes"] == 0
+    assert any("sem hora de fim" in m for m in digitar["motivos"])
+    assert not any("estável" in m for m in digitar["motivos"])

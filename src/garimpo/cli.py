@@ -43,6 +43,8 @@ def _cmd_analisar(args: argparse.Namespace) -> int:
     print("\nTop 3 para automatizar:")
     for i, o in enumerate(resultado.oportunidades.head(3).itertuples(), start=1):
         print(f"  {i}. {o.atividade:<40} nota {o.nota:>5.1f}   ~{o.economia_horas_mes:.0f} h/mês")
+    if not resultado.atividades["horas_trabalhadas"].any():
+        print("\naviso: o log não tem hora de fim, então as horas não puderam ser estimadas.")
     print(f"\nrelatório: {destino}")
     return 0
 
