@@ -2,11 +2,25 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 import pandas as pd
 
-RECURSOS_DE_SISTEMA = ("sistema", "system", "bot", "api", "job", "integracao", "integração")
+RECURSOS_DE_SISTEMA = frozenset(
+    {
+        "sistema",
+        "system",
+        "bot",
+        "chatbot",
+        "robo",
+        "robô",
+        "api",
+        "job",
+        "integracao",
+        "integração",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -23,8 +37,9 @@ class Resumo:
 
 
 def eh_sistema(recurso: str) -> bool:
-    nome = str(recurso).lower()
-    return any(chave in nome for chave in RECURSOS_DE_SISTEMA)
+    """Compara palavras inteiras: "bot-01" é sistema, "Ana Botelho" é pessoa."""
+    palavras = re.split(r"[\W\d_]+", str(recurso).lower())
+    return not RECURSOS_DE_SISTEMA.isdisjoint(palavras)
 
 
 def duracao_casos(log: pd.DataFrame) -> pd.DataFrame:

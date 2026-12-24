@@ -41,6 +41,10 @@ class Oportunidade:
 #: Conservador de propósito: sobram exceções e conferências humanas.
 FRACAO_AUTOMATIZAVEL = 0.6
 
+#: padronização usada quando o log não tem hora de fim. Sem duração não dá para
+#: saber se a etapa é estável, então ela não ganha nem perde pontos por isso.
+PADRONIZACAO_DESCONHECIDA = 0.5
+
 
 def _normalizar(serie: pd.Series) -> pd.Series:
     maximo = serie.max()
@@ -63,7 +67,10 @@ def ranquear(
 
     df["n_volume"] = _normalizar(df["execucoes"])
     df["n_esforco"] = _normalizar(df["horas_trabalhadas"])
-    df["n_padronizacao"] = 1 - df["execucao_cv"].clip(0, 1)
+    df["sem_duracao"] = df["horas_trabalhadas"] <= 0
+    df["n_padronizacao"] = (1 - df["execucao_cv"].clip(0, 1)).mask(
+        df["sem_duracao"], PADRONIZACAO_DESCONHECIDA
+    )
     df["n_retrabalho"] = (df["taxa_repeticao"] * 4).clip(0, 1)
     df["manual"] = 1 - df["parcela_sistema"]
 
@@ -91,7 +98,9 @@ def _motivos(linha: pd.Series) -> list[str]:
         motivos.append(f"alto volume ({int(linha['execucoes'])} execuções)")
     if linha["n_esforco"] >= 0.5:
         motivos.append(f"consome {linha['horas_mes']:.0f} h/mês de trabalho")
-    if linha["n_padronizacao"] >= 0.7:
+    if linha["sem_duracao"]:
+        motivos.append("sem hora de fim no log: esforço e estabilidade não medidos")
+    elif linha["n_padronizacao"] >= 0.7:
         motivos.append("tempo de execução muito estável (regra clara)")
     elif linha["n_padronizacao"] <= 0.35:
         motivos.append("tempo muito variável: provável análise humana")
