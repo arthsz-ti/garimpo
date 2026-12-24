@@ -42,12 +42,12 @@ Uma etapa é boa candidata quando **acontece muito**, **toma tempo de gente**, �
 |---|---|---|
 | Volume | execuções da etapa ÷ etapa mais frequente | 30% |
 | Esforço | horas de execução ÷ etapa que mais consome horas | 30% |
-| Padronização | `1 − coeficiente de variação` do tempo de execução | 25% |
+| Padronização | `1 − coeficiente de variação` do tempo de execução (0,5 se o log não tiver hora de fim) | 25% |
 | Retrabalho | fração de execuções repetidas no mesmo caso | 15% |
 
 A média ponderada é multiplicada por dois fatores:
 
-- **parcela manual**: etapas já feitas por sistema (`sistema`, `bot`, `api`…) zeram a nota;
+- **parcela manual**: etapas já feitas por sistema (`sistema`, `bot`, `api`… como palavra inteira no nome do recurso) zeram a nota;
 - **julgamento** (`0,5 + 0,5 × padronização`): tempo muito variável costuma indicar
   análise humana, então a etapa perde pontos mesmo que consuma muitas horas.
 
@@ -95,7 +95,7 @@ garimpo analisar chamados.csv \
 | `caso` | sim | `DEV-00042` |
 | `atividade` | sim | `Conferir dados do pedido` |
 | `inicio` | sim | `2026-06-03 10:15:00` |
-| `fim` | não | `2026-06-03 10:24:00` (sem ela, o tempo de execução é zero) |
+| `fim` | não | `2026-06-03 10:24:00` (sem ela, o ranking usa só volume e retrabalho, e as horas não são estimadas) |
 | `recurso` | não | `atendente_03`, `email_sistema` |
 
 ### Como biblioteca
@@ -130,7 +130,7 @@ src/garimpo/
 ├── relatorio.py    relatório HTML (Jinja2)
 ├── sintetico.py    gerador de log fictício para demonstração
 └── cli.py          linha de comando
-tests/              27 testes (pytest), incluindo casos com resposta conhecida
+tests/              31 testes (pytest), incluindo casos com resposta conhecida
 ```
 
 ## Desenvolvimento
@@ -143,8 +143,21 @@ ruff check . && ruff format --check .
 
 O CI roda lint, testes em Python 3.10, 3.12 e 3.13 e publica um relatório de exemplo como artefato.
 
+## O que ainda está fraco
+
+- **Os pesos da nota foram escolhidos à mão.** 30/30/25/15 é um ponto de partida razoável, não um
+  resultado calibrado com automações que já foram feitas.
+- **Só foi testado com dados fictícios.** O log de exemplo foi gerado com os problemas que a
+  ferramenta procura, então acertar nele não prova que ela acerta em um processo real.
+- **A economia de 60% é uma suposição**, igual para todas as etapas. Serve para comparar uma etapa
+  com a outra, não para prometer horas a ninguém.
+- **O tempo é corrido, não útil.** Noite e fim de semana entram na conta da fila, o que aumenta
+  os gargalos de quem trabalha em horário comercial.
+
 ## Próximos passos
 
+- [ ] Testar com um log público real e comparar o ranking com pesos diferentes
+- [ ] Contar só horas úteis nas filas
 - [ ] Leitura direta do formato XES (padrão de mineração de processos)
 - [ ] Verificação de conformidade contra um fluxo esperado
 - [ ] Filtro por período e comparação "antes × depois" de uma automação
